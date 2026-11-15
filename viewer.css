@@ -9,8 +9,21 @@ body {
     display: grid;
     grid-template-rows: auto 1fr auto;
     /* top bar, screens (takes the rest), bottom bar */
-    font-family: system-ui, sans-serif;
     background: #fff; /* explicit, so it never depends on the browser's own background */
+}
+
+/* The family's content in the serif font (style.css): names, dates, places and descriptions of people
+   and files. Headings already are. Small grey lines and labels stay in the sans font. */
+.name,
+.tree-name,
+.person-description,
+.facts dd,
+.file-section summary,
+.file-card-title,
+.preview-date,
+.preview-description,
+.preview-card h2 {
+    font-family: var(--font-serif);
 }
 
 /* Fixed rows: when the top bar is hidden (details page on desktop) the others stay in their own row,

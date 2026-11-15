@@ -14,6 +14,7 @@ export function renderPeople() {
 
     const items = people.map((p) => {
         const name = document.createElement("div");
+        name.className = "name";
         name.append(...listName(p));
         const meta = document.createElement("div");
         meta.className = "muted";

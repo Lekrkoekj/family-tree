@@ -92,6 +92,7 @@ function newPersonItem() {
 
 function resultItem(p) {
     const name = document.createElement("div");
+    name.className = "name";
     name.textContent = fullName(p);
     const meta = document.createElement("div");
     meta.className = "muted";

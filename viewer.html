@@ -7,11 +7,17 @@
     <title>Family Tree</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="viewer.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&display=swap"
+        rel="stylesheet">
 </head>
 
 <body hidden>
     <header id="top-bar" class="bar">
-        <div class="bar-left"><button id="back-button" class="icon-button" aria-label="Back" hidden><span id="back-label"></span></button></div>
+        <div class="bar-left"><button id="back-button" class="icon-button" aria-label="Back" hidden><span
+                    id="back-label"></span></button></div>
         <h1 id="title" class="bar-title">Family Tree</h1>
         <div class="bar-right">
             <div id="top-actions" class="bar-actions"></div>
@@ -66,76 +72,76 @@
 
         <!-- PERSON DETAILS SCREEN -->
         <section class="screen" id="screen-person" hidden>
-          <!-- Desktop: two columns, each a bar on top with a scrolling area below it (so the
+            <!-- Desktop: two columns, each a bar on top with a scrolling area below it (so the
                scroll bar sits next to the content, never next to the bar). Phone: one column. -->
-          <div id="person-page" class="person-page">
-            <!-- LEFT (on a phone: top): the person -->
-            <div id="person-details" class="person-left">
-                <!-- Desktop only (on a phone the app's top bar does this) -->
-                <div id="person-bar" class="bar column-bar">
-                    <div class="bar-left" id="person-bar-left"></div>
-                    <h1 id="person-bar-name" class="bar-title" hidden></h1>
-                    <div class="bar-right" id="person-bar-right"></div>
-                </div>
-                <div id="person-left-scroll" class="column-scroll">
-                    <a id="person-photo-link" class="person-photo" hidden><img id="person-photo" alt=""></a>
-                    <!-- Editing: the person form is moved in here, the view part below is hidden -->
-                    <div id="person-edit-area" hidden></div>
-                    <div id="person-view-part">
-                    <div class="person-heading">
-                        <h2 id="person-name"></h2>
+            <div id="person-page" class="person-page">
+                <!-- LEFT (on a phone: top): the person -->
+                <div id="person-details" class="person-left">
+                    <!-- Desktop only (on a phone the app's top bar does this) -->
+                    <div id="person-bar" class="bar column-bar">
+                        <div class="bar-left" id="person-bar-left"></div>
+                        <h1 id="person-bar-name" class="bar-title" hidden></h1>
+                        <div class="bar-right" id="person-bar-right"></div>
                     </div>
-                    <dl id="person-facts" class="facts"></dl>
-                    <p id="person-description" class="person-description" hidden></p>
-                    <div class="person-actions">
-                        <a id="person-tree-link" class="button">View in family tree</a>
-                        <button id="person-set-home" class="button" hidden>Set as home person</button>
-                        <span id="person-is-home" class="muted" hidden>Home person</span>
-                    </div>
+                    <div id="person-left-scroll" class="column-scroll">
+                        <a id="person-photo-link" class="person-photo" hidden><img id="person-photo" alt=""></a>
+                        <!-- Editing: the person form is moved in here, the view part below is hidden -->
+                        <div id="person-edit-area" hidden></div>
+                        <div id="person-view-part">
+                            <div class="person-heading">
+                                <h2 id="person-name"></h2>
+                            </div>
+                            <dl id="person-facts" class="facts"></dl>
+                            <p id="person-description" class="person-description" hidden></p>
+                            <div class="person-actions">
+                                <a id="person-tree-link" class="button">View in family tree</a>
+                                <button id="person-set-home" class="button" hidden>Set as home person</button>
+                                <span id="person-is-home" class="muted" hidden>Home person</span>
+                            </div>
 
-                    <div class="section-header">
-                        <h3 class="list-header">Parents</h3>
-                        <button class="add-relative" data-kind="parent" hidden>+ Add</button>
+                            <div class="section-header">
+                                <h3 class="list-header">Parents</h3>
+                                <button class="add-relative" data-kind="parent" hidden>+ Add</button>
+                            </div>
+                            <ul id="person-parents" class="list"></ul>
+                            <div class="section-header">
+                                <h3 class="list-header">Partners</h3>
+                                <button class="add-relative" data-kind="partner" hidden>+ Add</button>
+                            </div>
+                            <ul id="person-partners" class="list"></ul>
+                            <div class="section-header">
+                                <h3 class="list-header">Children</h3>
+                                <button class="add-relative" data-kind="child" hidden>+ Add</button>
+                            </div>
+                            <ul id="person-children" class="list"></ul>
+                        </div>
                     </div>
-                    <ul id="person-parents" class="list"></ul>
-                    <div class="section-header">
-                        <h3 class="list-header">Partners</h3>
-                        <button class="add-relative" data-kind="partner" hidden>+ Add</button>
+                </div>
+
+                <!-- RIGHT (on a phone: below): their files, or one open file -->
+                <div class="person-right">
+                    <div id="person-files-overview" class="column-pane">
+                        <div class="bar column-bar">
+                            <div class="bar-left"></div>
+                            <h1 class="bar-title">Archive</h1>
+                            <div class="bar-right"><a id="person-add-file" class="button" hidden>+ Upload file</a></div>
+                        </div>
+                        <div id="person-files-scroll" class="column-scroll">
+                            <p id="person-files-empty" class="muted" hidden>Nothing in the archive yet.</p>
+                            <div id="person-files"></div>
+                        </div>
                     </div>
-                    <ul id="person-partners" class="list"></ul>
-                    <div class="section-header">
-                        <h3 class="list-header">Children</h3>
-                        <button class="add-relative" data-kind="child" hidden>+ Add</button>
-                    </div>
-                    <ul id="person-children" class="list"></ul>
+                    <div id="person-file-open" class="column-pane" hidden>
+                        <!-- Desktop only (on a phone the app's top bar is the file bar) -->
+                        <div id="file-bar" class="bar column-bar">
+                            <div class="bar-left" id="file-bar-left"></div>
+                            <h1 id="file-bar-title" class="bar-title"></h1>
+                            <div class="bar-right" id="file-bar-right"></div>
+                        </div>
+                        <div id="person-file-view" class="file-host"></div>
                     </div>
                 </div>
             </div>
-
-            <!-- RIGHT (on a phone: below): their files, or one open file -->
-            <div class="person-right">
-                <div id="person-files-overview" class="column-pane">
-                    <div class="bar column-bar">
-                        <div class="bar-left"></div>
-                        <h1 class="bar-title">Archive</h1>
-                        <div class="bar-right"><a id="person-add-file" class="button" hidden>+ Upload file</a></div>
-                    </div>
-                    <div id="person-files-scroll" class="column-scroll">
-                        <p id="person-files-empty" class="muted" hidden>Nothing in the archive yet.</p>
-                        <div id="person-files"></div>
-                    </div>
-                </div>
-                <div id="person-file-open" class="column-pane" hidden>
-                    <!-- Desktop only (on a phone the app's top bar is the file bar) -->
-                    <div id="file-bar" class="bar column-bar">
-                        <div class="bar-left" id="file-bar-left"></div>
-                        <h1 id="file-bar-title" class="bar-title"></h1>
-                        <div class="bar-right" id="file-bar-right"></div>
-                    </div>
-                    <div id="person-file-view" class="file-host"></div>
-                </div>
-            </div>
-          </div>
         </section>
 
         <!-- ADD / EDIT PERSON SCREEN -->
@@ -180,7 +186,8 @@
                     <input id="burial-place" placeholder="Burial place (optional)" maxlength="200">
                 </div>
 
-                <textarea id="person-description-input" placeholder="Description (optional)" maxlength="5000" rows="4"></textarea>
+                <textarea id="person-description-input" placeholder="Description (optional)" maxlength="5000"
+                    rows="4"></textarea>
 
                 <p id="person-error" class="error" hidden></p>
                 <button id="person-submit" type="submit">Add person</button>
@@ -191,7 +198,8 @@
         <!-- FILES SCREEN -->
         <section class="screen" id="screen-files" hidden>
             <div class="file-filters">
-                <input id="files-search" type="search" placeholder="Search by title, description or person" autocomplete="off">
+                <input id="files-search" type="search" placeholder="Search by title, description or person"
+                    autocomplete="off">
                 <div id="files-kinds" class="filter-buttons"></div>
             </div>
             <p id="files-status" class="muted" hidden></p>
@@ -235,7 +243,8 @@
                 </div>
 
                 <input id="file-title" placeholder="Title" maxlength="200">
-                <textarea id="file-description" placeholder="Description (optional)" maxlength="5000" rows="3"></textarea>
+                <textarea id="file-description" placeholder="Description (optional)" maxlength="5000"
+                    rows="3"></textarea>
 
                 <fieldset>
                     <legend>Date (optional)</legend>
@@ -388,7 +397,7 @@
         document.getElementById("back-button").prepend(icon("back"));
 
         // All the screens in the app. Key = the URL after "#/" with "/" replaced by "-".
-        
+
         const routes = {
             "tree": { title: "Family Tree", tab: "tree", param: "optional", render: renderTree },
             "account": { title: "Account", tab: "account", render: renderAccount },

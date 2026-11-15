@@ -1,4 +1,26 @@
+/* Two fonts (loaded from Google Fonts in the <head>):
+   Merriweather (serif) for the family's own content and for titles: names, dates, descriptions, headings.
+   DM Sans for the app around it: buttons, labels, menus, forms, small grey lines. */
+:root {
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-serif: "Merriweather", Georgia, serif;
+}
+
 body {
     margin: 0;
-    font-family: sans-serif;
+    font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-serif);
+}
+
+/* Form fields and buttons use the browser's own font unless told otherwise */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
 }

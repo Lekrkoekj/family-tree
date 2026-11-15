@@ -4,7 +4,7 @@
 // Coordinates are pixels. The selected person's box has its top-left corner at (0, 0).
 // Generation 1 up is at y = -ROW, 1 down at y = +ROW, and so on.
 
-export const BOX_W = 220;
+export const BOX_W = 270;       // wide enough for almost every name on one line
 export const BOX_H = 84;        // room for a 2-line name and a 2-line "label • years"
 const H_GAP = 24;  // between boxes in a row
 const V_GAP = 64;  // between rows
